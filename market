@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Market Guru | Master The Market</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050b0a;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --green: #00ff9c;
+    --dark: #07130f;
+    --gray: #9aada5;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 80% 20%, #00ff9c15, transparent 30%),
+    radial-gradient(circle at 10% 70%, #00ff9c10, transparent 30%);
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #07100ef0;
+    border-bottom: 1px solid #ffffff12;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-family: 'Orbitron';
+    font-size: 22px;
+    color: var(--green);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: #c4d3cd;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: var(--green);
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 7px;
+    background: var(--green);
+    color: #00130b;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    box-shadow: 0 0 25px #00ff9c90;
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: slideUp 1s ease;
+}
+
+.tag {
+    color: var(--green);
+    border: 1px solid #00ff9c55;
+    background: #00ff9c12;
+    padding: 9px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--green);
+    text-shadow: 0 0 25px #00ff9c50;
+}
+
+.hero p {
+    color: var(--gray);
+    margin: 25px 0 35px;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.outline-btn {
+    padding: 12px 25px;
+    border: 1px solid #00ff9c;
+    color: var(--green);
+    border-radius: 7px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.outline-btn:hover {
+    background: #00ff9c20;
+}
+
+.hero-visual {
+    width: 450px;
+    max-width: 100%;
+    padding: 25px;
+    border: 1px solid #00ff9c40;
+    background: linear-gradient(145deg, #10221b, #07100e);
+    border-radius: 20px;
+    box-shadow: 0 0 70px #00ff9c15;
+    animation: float 4s ease-in-out infinite;
+}
+
+.chart-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.chart-title span {
+    color: var(--green);
+}
+
+.chart-box {
+    height: 230px;
+}
+
+/* TICKER */
+
+.ticker {
+    overflow: hidden;
+    background: #00ff9c;
+    padding: 15px 0;
+    color: #00150b;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ticker-content {
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+}
+
+.ticker span {
+    margin: 0 35px;
+}
+
+/* STATS */
+
+.stats {
+    padding: 70px 8%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: #0c1914;
+    border: 1px solid #ffffff12;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: .4s;
+}
+
+.stat-card:hover {
+    border-color: var(--green);
+    transform: translateY(-8px);
+    box-shadow: 0 10px 35px #00ff9c15;
+}
+
+.stat-card h2 {
+    font-family: 'Orbitron';
+    font-size: 30px;
+    color: var(--green);
+}
+
+.stat-card p {
+    color: var(--gray);
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* SECTION */
+
+.section {
+    padding: 80px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+}
+
+.section-heading h2 span {
+    color: var(--green);
+}
+
+.section-heading p {
+    color: var(--gray);
+    margin-top: 12px;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg, #102019, #09110e);
+    border: 1px solid #ffffff15;
+    border-radius: 15px;
+    padding: 35px;
+    transition: .4s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--green);
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* COURSES */
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.course-card {
+    background: #0c1914;
+    border: 1px solid #ffffff15;
+    border-radius: 15px;
+    padding: 30px;
+    transition: .4s;
+}
+
+.course-card:hover {
+    transform: scale(1.03);
+    border-color: var(--green);
+}
+
+.course-card .level {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.course-card h3 {
+    margin: 18px 0;
+    font-size: 22px;
+}
+
+.course-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.course-card a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+/* CTA */
+
+.cta {
+    margin: 50px 8% 90px;
+    padding: 75px 30px;
+    border: 1px solid #00ff9c50;
+    border-radius: 20px;
+    text-align: center;
+    background: radial-gradient(circle, #123d2a, #07100e 75%);
+}
+
+.cta h2 {
+    font-size: 38px;
+}
+
+.cta p {
+    color: var(--gray);
+    margin: 20px 0 30px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #07100e;
+    border-top: 1px solid #ffffff15;
+    padding: 40px 8%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    nav ul { display: none; }
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 70px;
+    }
+    .hero-buttons { justify-content: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .features, .courses { grid-template-columns: 1fr 1fr; }
+    .hero-visual { margin-top: 30px; }
+}
+
+@media(max-width: 550px) {
+    .stats, .features, .courses {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 { font-size: 43px; }
+    .section-heading h2 { font-size: 29px; }
+    .cta h2 { font-size: 28px; }
+    footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">SMG<span>.</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#courses" class="btn">Get Started ↗</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">✦ YOUR JOURNEY TO FINANCIAL KNOWLEDGE</div>
+
+        <h1>
+            MASTER THE<br>
+            <span>MARKET.</span><br>
+            OWN YOUR FUTURE.
+        </h1>
+
+        <p>
+            Discover the world of stock markets with Share Market Guru.
+            Learn trading concepts, understand market trends and build
+            your financial knowledge with confidence.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#courses" class="btn">Explore Courses ↗</a>
+            <a href="#about" class="outline-btn">Discover More</a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="chart-title">
+            <div>
+                <h3>Market Analytics</h3>
+                <small style="color:#9aada5">Illustrative market chart</small>
+            </div>
+            <span>● LIVE STYLE</span>
+        </div>
+
+        <div class="chart-box">
+            <canvas id="marketChart"></canvas>
+        </div>
+
+        <p style="color:#9aada5;font-size:12px;margin-top:15px">
+            Learn. Analyse. Grow.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- TICKER -->
+
+<div class="ticker">
+    <div class="ticker-content">
+        <span>✦ LEARN TRADING</span>
+        <span>✦ MASTER TECHNICAL ANALYSIS</span>
+        <span>✦ UNDERSTAND STOCK MARKET</span>
+        <span>✦ BUILD FINANCIAL KNOWLEDGE</span>
+        <span>✦ LEARN TRADING</span>
+        <span>✦ MASTER TECHNICAL ANALYSIS</span>
+        <span>✦ UNDERSTAND STOCK MARKET</span>
+        <span>✦ BUILD FINANCIAL KNOWLEDGE</span>
+    </div>
+</div>
+
+<!-- STATS -->
+
+<section class="stats reveal">
+
+    <div class="stat-card">
+        <h2 class="counter" data-target="25">0</h2>
+        <p>Learning Modules</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 class="counter" data-target="100">0</h2>
+        <p>Market Lessons</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 class="counter" data-target="15">0</h2>
+        <p>Expert Topics</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 class="counter" data-target="24">0</h2>
+        <p>Learning Support</p>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section reveal" id="about">
+
+    <div class="section-heading">
+        <h2>ABOUT <span>GURU</span></h2>
+        <p>Your destination to understand the stock market.</p>
+    </div>
+
+    <div style="max-width:800px;margin:auto;text-align:center;color:#9aada5;line-height:2">
+        Share Market Guru is an educational platform designed to
+        simplify stock market concepts. From beginner-level knowledge
+        to advanced technical analysis, explore financial education
+        through easy lessons and practical examples.
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section reveal" id="features">
+
+    <div class="section-heading">
+        <h2>WHY CHOOSE <span>US?</span></h2>
+        <p>Learn smarter. Understand deeper. Grow stronger.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Technical Analysis</h3>
+            <p>Understand charts, candlestick patterns, indicators and market movements.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💹</div>
+            <h3>Trading Education</h3>
+            <p>Learn trading strategies, market basics and risk management concepts.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Market Psychology</h3>
+            <p>Explore trading discipline, emotional control and decision-making.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COURSES -->
+
+<section class="section reveal" id="courses">
+
+    <div class="section-heading">
+        <h2>EXPLORE <span>LEARNING</span></h2>
+        <p>Start your journey with the right knowledge.</p>
+    </div>
+
+    <div class="courses">
+
+        <div class="course-card">
+            <div class="level">LEVEL 01 · BEGINNER</div>
+            <h3>Stock Market Basics</h3>
+            <p>Learn stock exchanges, shares, indices, IPOs and market fundamentals.</p>
+            <a href="#contact">Explore Course ↗</a>
+        </div>
+
+        <div class="course-card">
+            <div class="level">LEVEL 02 · INTERMEDIATE</div>
+            <h3>Technical Analysis</h3>
+            <p>Discover candlesticks, support, resistance and technical indicators.</p>
+            <a href="#contact">Explore Course ↗</a>
+        </div>
+
+        <div class="course-card">
+            <div class="level">LEVEL 03 · ADVANCED</div>
+            <h3>Advanced Trading</h3>
+            <p>Explore advanced strategies, trading psychology and risk management.</p>
+            <a href="#contact">Explore Course ↗</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta reveal" id="contact">
+
+    <h2>READY TO MASTER THE <span style="color:#00ff9c">MARKET?</span></h2>
+
+    <p>Start learning today. Your financial knowledge journey begins here.</p>
+
+    <a href="mailto:yourmail@example.com" class="btn">Contact Us ↗</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div>
+        <div class="logo">SMG<span>.</span></div>
+        <p style="margin-top:12px">Learn the market. Understand the future.</p>
+    </div>
+
+    <p>© 2026 Share Market Guru. All Rights Reserved.</p>
+
+    <p>Educational purposes only. Not investment advice.</p>
+</footer>
+
+<script>
+
+// ANIMATED CHART
+
+const ctx = document.getElementById('marketChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Illustrative Trend',
+            data: [20, 35, 28, 55, 43, 75, 90],
+            borderColor: '#00ff9c',
+            backgroundColor: 'rgba(0,255,156,0.10)',
+            fill: true,
+            tension: 0.45,
+            pointRadius: 3,
+            pointBackgroundColor: '#00ff9c'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            x: {
+                grid: { display: false },
+                ticks: { color: '#9aada5' }
+            },
+            y: {
+                grid: { color: '#ffffff12' },
+                ticks: { color: '#9aada5' }
+            }
+        },
+        animation: {
+            duration: 2000
+        }
+    }
+});
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+});
+
+// COUNTER ANIMATION
+
+const counters = document.querySelectorAll('.counter');
+
+const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+
+            const counter = entry.target;
+            const target = +counter.dataset.target;
+            let current = 0;
+
+            const update = () => {
+                const increment = Math.max(1, Math.ceil(target / 60));
+
+                if(current < target) {
+                    current = Math.min(current + increment, target);
+                    counter.innerText = current + '+';
+                    setTimeout(update, 25);
+                }
+            };
+
+            update();
+            counterObserver.unobserve(counter);
+        }
+    });
+});
+
+counters.forEach(counter => {
+    counterObserver.observe(counter);
+});
+
+</script>
+
+</body>
+</html>
